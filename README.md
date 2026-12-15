@@ -2,7 +2,56 @@
 
 **English** | [Tiếng Việt](README.vi.md)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Agent Skills Spec](https://img.shields.io/badge/Agent%20Skills-Spec%20Compliant-15803D.svg)](https://agentskills.io/specification)
+[![WCAG 2.2 AA](https://img.shields.io/badge/Accessibility-WCAG%202.2%20AA-1D4ED8.svg)](https://www.w3.org/TR/WCAG22/)
+
 An evidence-based Agent Skill for designing, reviewing, and implementing operational enterprise interfaces—built around one core priority: **accurate business completion first, data-loss prevention second, and task speed third**.
+
+Works with **Claude Code**, **Antigravity**, **Codex**, **Gemini CLI**, **Cursor**, and any runtime supporting the [Agent Skills Specification](https://agentskills.io/specification).
+
+## Why This Skill? (Without vs. With Skill)
+
+Generic AI agents routinely design clean-looking mockups that break under real ERP, accounting, or WMS operations. Here is what changed in our side-by-side review test on an **Expense Reimbursement Approval** spec ([full A/B comparison →](examples/expense-approval-review-comparison.md)):
+
+| Real Enterprise Failure Mode | Baseline Agent (No Skill) | With This Skill |
+|---|---|---|
+| **Filter-change bulk selection** | Missed | Clears selection with notice or re-confirms scope (*page* vs. *all filtered*) |
+| **Partial-failure bulk approval** | Missed | Separates **succeeded / failed / unknown**; retries only confirmed-unprocessed rows |
+| **Lost network response** | Suggests retrying after failure | Retains input and **verifies transaction status before retrying** |
+| **Multi-currency & 3 totals** | Single "total payout" | Separates **page**, **selected**, and **filtered** totals, split by currency |
+| **WCAG 2.2 AA on gray `#F3F4F6`** | Checks white surface well, skips interaction gates | Catches `#16A34A` (2.99:1), `#EA580C` (3.23:1), and `#DC2626`/`#6B7280` (4.39:1) failing on `#F3F4F6`, plus ≥24×24 px hit targets & keyboard completion |
+| **Stakeholder myths & stereotypes** | Treats specs as fixed assertions | Classifies **`MUST / SHOULD / MAY / VALIDATE`**, debunks Miller's 7±2 & 3-Click myths, surfaces blocking business questions first |
+
+> See also the Vietnamese WMS dispatch review walkthrough in [`examples/wms-dispatch-review-vi.md`](examples/wms-dispatch-review-vi.md).
+
+## Quick Install
+
+Install **one** language version into your agent's skills directory (avoid loading both simultaneously to save context tokens).
+
+### Option 1: One-line install with `npx skills`
+
+```bash
+# Install interactively (pick English or Vietnamese)
+npx skills add hddung89/enterprise-ui-ux-design-guidelines
+```
+
+### Option 2: Workspace-level (shared with your team)
+
+```bash
+# English version
+mkdir -p .agents/skills
+cp -r enterprise-ui-ux-design-guidelines-en .agents/skills/
+
+# OR Vietnamese version
+mkdir -p .agents/skills
+cp -r enterprise-ui-ux-design-guidelines .agents/skills/
+```
+
+### Option 3: User-level (global across projects)
+
+- **Antigravity / Codex / Gemini CLI (cross-runtime):** copy the chosen folder into `~/.agents/skills/` (or `~/.gemini/config/skills/` for Antigravity).
+- **Claude Code:** copy the chosen folder into `~/.claude/skills/`.
 
 ## Available Versions
 
@@ -11,7 +60,7 @@ An evidence-based Agent Skill for designing, reviewing, and implementing operati
 | [`enterprise-ui-ux-design-guidelines/`](enterprise-ui-ux-design-guidelines/SKILL.md) | Vietnamese | `enterprise-ui-ux-design-guidelines` | Full Vietnamese version (with bilingual EN/VI discovery triggers) |
 | [`enterprise-ui-ux-design-guidelines-en/`](enterprise-ui-ux-design-guidelines-en/SKILL.md) | English | `enterprise-ui-ux-design-guidelines-en` | Full English version with full structural and rule parity |
 
-> Both versions share identical structure and coverage (102 lines each) and comply with the [Agent Skills Specification](https://agentskills.io/specification).
+> Both versions share identical structure and coverage (102 lines each).
 
 ## When to Use
 
@@ -34,46 +83,16 @@ Trigger this skill whenever an AI coding or design agent works on:
 6. **Myth-Busting & Red Flags:** Counters common enterprise UX misconceptions (Miller's 7±2 menu cap, the 3-Click Rule, absolute sidebar dogma, and demographic stereotypes) with measurable verification methods.
 7. **Deliverable Contracts:** Defines structured output formats for **Design**, **Review / Audit** (`evidence → impact → fix → verification`), and **Implementation** requests.
 
-## Background: Distilling Slide Deck Guidelines into an Agent Skill
-
-This skill evolved from an internal enterprise UI/UX training deck (stored locally under `docs/`, excluded from git via `.gitignore`) covering UI laws, navigation architectures, spreadsheet-to-ERP transition habits, and semantic color palettes.
-
-Rather than translating slides verbatim, the skill refines them into evidence-based engineering guidance:
-
-- **Replaces UX myths with measurable checks:** Reframed Miller's Law, Hick's Law, Fitts's Law, and the 3-Click Rule as testable tradeoffs instead of rigid rules.
-- **Fixes real WCAG 2.2 AA contrast defects:** Flagged that common status tokens like `#16A34A` (3.30:1) and `#EA580C` (3.56:1) fail AA normal text on `#FFFFFF`—replacing them with passing examples (`#15803D` at 5.02:1 and `#C2410C` at 5.18:1) and highlighting surface re-measurement (e.g., `#DC2626` and `#6B7280` drop from 4.83:1 on white to 4.39:1 on `#F3F4F6`).
-- **Adds production-critical operational safety:** Expanded coverage to include paginated bulk-select scope, partial-failure handling, idempotency, concurrency conflicts, export RBAC, and the five operational UI states.
-- **Converts cultural generalizations into `VALIDATE` hypotheses:** Encourages role-based testing with representative data instead of assuming preferences from age or nationality.
-
-## Installation
-
-Install **one** language version into your agent's skills directory (avoid loading both simultaneously to save context tokens).
-
-### Workspace-level (shared with your team)
-
-```bash
-# English version
-mkdir -p .agents/skills
-cp -r enterprise-ui-ux-design-guidelines-en .agents/skills/
-
-# OR Vietnamese version
-mkdir -p .agents/skills
-cp -r enterprise-ui-ux-design-guidelines .agents/skills/
-```
-
-### User-level (global across projects)
-
-- **Antigravity / Codex / Gemini CLI (cross-runtime):** copy the chosen skill folder into `~/.agents/skills/` (or `~/.gemini/config/skills/` for Antigravity).
-- **Claude Code:** copy the chosen skill folder into `~/.claude/skills/`.
-
 ## Example Prompts
 
 - **Design:** *"Design the Purchase Order Approval queue for our accounting ERP (25 rows/page, multi-currency, bulk approve, exception flags)."*
 - **Review / Audit:** *"Review this Expense Reimbursement Approval spec for data-integrity risks, bulk-action flaws, and WCAG 2.2 AA issues."*
 - **Implementation:** *"Implement the filtered invoice table with page-scoped bulk selection, partial-failure reconciliation banner, and keyboard-accessible detail drawer."*
 
-## References
+## References & License
 
 - Nielsen Norman Group — [Short-Term Memory and Web Usability](https://www.nngroup.com/articles/short-term-memory-and-web-usability/), [The 3-Click Rule](https://www.nngroup.com/articles/3-click-rule/), [Vertical Navigation](https://www.nngroup.com/articles/vertical-nav/)
 - W3C — [WCAG 2.2 Specification](https://www.w3.org/TR/WCAG22/), [Contrast (Minimum) 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [Target Size (Minimum) 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - Agent Skills — [Open Specification](https://agentskills.io/specification)
+
+Licensed under the [MIT License](LICENSE). Contributions, issues, and real-world enterprise UX edge cases are welcome!

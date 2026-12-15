@@ -2,7 +2,56 @@
 
 [English](README.md) | **Tiếng Việt**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Agent Skills Spec](https://img.shields.io/badge/Agent%20Skills-Spec%20Compliant-15803D.svg)](https://agentskills.io/specification)
+[![WCAG 2.2 AA](https://img.shields.io/badge/Accessibility-WCAG%202.2%20AA-1D4ED8.svg)](https://www.w3.org/TR/WCAG22/)
+
 Bộ Agent Skill dựa trên bằng chứng dành cho thiết kế, đánh giá và triển khai giao diện phần mềm doanh nghiệp — xoay quanh thứ tự ưu tiên cốt lõi: **hoàn thành đúng nghiệp vụ trước, tránh mất dữ liệu thứ hai, rồi mới rút ngắn thời gian**.
+
+Tương thích với **Claude Code**, **Antigravity**, **Codex**, **Gemini CLI**, **Cursor** và mọi nền tảng hỗ trợ [Agent Skills Specification](https://agentskills.io/specification).
+
+## Tại sao nên dùng Skill này? (Không skill vs. Có skill)
+
+AI mặc định thường tạo ra giao diện trông gọn mắt nhưng dễ gãy trong vận hành ERP, kế toán hoặc kho vận thực tế. Dưới đây là khác biệt thực đo trên cùng một đề bài rà soát đặc tả **Duyệt Hoàn Ứng Chi Phí** ([xem đối chiếu đầy đủ →](examples/expense-approval-review-comparison.md)):
+
+| Lỗi vận hành doanh nghiệp | Agent mặc định (Không skill) | Khi dùng Skill này |
+|---|---|---|
+| **Đổi bộ lọc khi đang chọn hàng loạt** | Bỏ sót | Bắt buộc xóa chọn có thông báo hoặc xác nhận lại phạm vi (*trang hiện tại* vs. *toàn bộ lọc*) |
+| **Lỗi cục bộ khi duyệt hàng loạt** | Bỏ sót | Tách **thành công / thất bại / chưa rõ**; chỉ thử lại dòng xác định chưa xử lý |
+| **Mất phản hồi mạng khi đang gửi** | Chỉ khuyên thử lại khi lỗi | Giữ nguyên bản nhập và **tra trạng thái giao dịch trước khi gửi lại** |
+| **Đa tiền tệ & 3 loại tổng** | Chỉ ghi chung "tổng tiền" | Tách bạch **tổng trang**, **tổng đã chọn**, **tổng toàn bộ lọc** theo từng tiền tệ |
+| **WCAG 2.2 AA trên nền xám `#F3F4F6`** | Bỏ sót kích thước vùng bấm & thao tác bàn phím | Bắt đủ lỗi `#16A34A` (2.99:1), `#EA580C` (3.23:1), `#DC2626`/`#6B7280` (4.39:1) trên `#F3F4F6`, vùng bấm ≥24×24 px & luồng bàn phím |
+| **Ngộ nhận & định kiến UX** | Coi đặc tả là ràng buộc cứng | Phân loại **`MUST / SHOULD / MAY / VALIDATE`**, phản biện Miller 7±2 & 3-Click, hỏi rõ quy tắc nghiệp vụ còn mở trước khi thiết kế |
+
+> Xem thêm ví dụ đánh giá tiếng Việt cho màn hình kho vận tại [`examples/wms-dispatch-review-vi.md`](examples/wms-dispatch-review-vi.md).
+
+## Cài đặt nhanh
+
+Chỉ nên cài **một** phiên bản ngôn ngữ vào thư mục skill của agent để tránh trùng ngữ cảnh và tiết kiệm token.
+
+### Cách 1: Cài 1 dòng với `npx skills`
+
+```bash
+# Cài tương tác (chọn bản Tiếng Việt hoặc Tiếng Anh)
+npx skills add hddung89/enterprise-ui-ux-design-guidelines
+```
+
+### Cách 2: Cài theo workspace (dùng chung cho cả nhóm)
+
+```bash
+# Bản Tiếng Việt
+mkdir -p .agents/skills
+cp -r enterprise-ui-ux-design-guidelines .agents/skills/
+
+# HOẶC Bản Tiếng Anh
+mkdir -p .agents/skills
+cp -r enterprise-ui-ux-design-guidelines-en .agents/skills/
+```
+
+### Cách 3: Cài ở mức người dùng (áp dụng cho mọi dự án)
+
+- **Antigravity / Codex / Gemini CLI (đa nền tảng):** sao chép thư mục skill đã chọn vào `~/.agents/skills/` (hoặc `~/.gemini/config/skills/` với Antigravity).
+- **Claude Code:** sao chép thư mục skill đã chọn vào `~/.claude/skills/`.
 
 ## Các phiên bản hiện có
 
@@ -11,7 +60,7 @@ Bộ Agent Skill dựa trên bằng chứng dành cho thiết kế, đánh giá 
 | [`enterprise-ui-ux-design-guidelines/`](enterprise-ui-ux-design-guidelines/SKILL.md) | Tiếng Việt | `enterprise-ui-ux-design-guidelines` | Phiên bản tiếng Việt đầy đủ (kèm từ khóa kích hoạt song ngữ EN/VI) |
 | [`enterprise-ui-ux-design-guidelines-en/`](enterprise-ui-ux-design-guidelines-en/SKILL.md) | Tiếng Anh | `enterprise-ui-ux-design-guidelines-en` | Phiên bản tiếng Anh đồng bộ đầy đủ cấu trúc và quy chuẩn |
 
-> Cả hai phiên bản có cấu trúc tương đương nhau (102 dòng), tuân thủ [Agent Skills Specification](https://agentskills.io/specification).
+> Cả hai phiên bản có cấu trúc tương đương nhau (102 dòng).
 
 ## Khi nào nên dùng
 
@@ -34,44 +83,16 @@ Kích hoạt skill này khi AI agent thiết kế, rà soát hoặc triển khai
 6. **Phản biện ngộ nhận UX phổ biến:** Xử lý có căn cứ các lập luận hay gây sai lệch (giới hạn 7 mục của Miller, quy tắc 3 click, thiên kiến sidebar tuyệt đối, định kiến tuổi tác/quốc tịch khi dùng Excel).
 7. **Hợp đồng đầu ra theo loại yêu cầu:** Chuẩn hóa cấu trúc phản hồi riêng cho **Thiết kế**, **Đánh giá** (`bằng chứng/vị trí → tác động → sửa cụ thể → cách kiểm tra`) và **Triển khai**.
 
-## Quá trình chuẩn hóa thành Agent Skill
-
-Skill được chắt lọc và nâng cấp từ tài liệu đào tạo nội bộ về nguyên tắc thiết kế giao diện phần mềm quản lý (thư mục `docs/` nội bộ, đã loại khỏi git qua `.gitignore`):
-
-- **Thay ngộ nhận bằng tiêu chí đo được:** Chuyển Định luật Miller, Hick, Fitts và quy tắc 3 click từ quy tắc cứng thành đánh đổi cần đo kiểm theo nghiệp vụ.
-- **Khắc phục lỗi tương phản WCAG 2.2 AA thực tế:** Phát hiện cặp màu trạng thái thường dùng như `#16A34A` (3.30:1) và `#EA580C` (3.56:1) rớt chuẩn AA trên nền trắng `#FFFFFF`, đề xuất cặp thay thế đạt chuẩn (`#15803D` 5.02:1 và `#C2410C` 5.18:1), đồng thời cảnh báo hiện tượng tụt tương phản trên nền xám `#F3F4F6` (ngay cả `#DC2626` và `#6B7280` tụt từ 4.83:1 xuống 4.39:1).
-- **Bổ sung năng lực an toàn sản xuất (production safety):** Mở rộng sang chọn hàng loạt theo phân trang, lỗi cục bộ, chống gửi trùng, xung đột đồng thời, phạm vi quyền xuất dữ liệu và 5 trạng thái vận hành.
-- **Chuyển định kiến thành giả thuyết `VALIDATE`:** Khuyến khích kiểm thử theo vai trò với dữ liệu đại diện thay vì suy đoán theo độ tuổi hay quốc tịch.
-
-## Cài đặt
-
-Chỉ nên cài **một** phiên bản ngôn ngữ vào thư mục skill của agent để tránh trùng ngữ cảnh và tiết kiệm token.
-
-### Cài theo workspace (dùng chung cho cả nhóm)
-
-```bash
-# Bản Tiếng Việt
-mkdir -p .agents/skills
-cp -r enterprise-ui-ux-design-guidelines .agents/skills/
-
-# HOẶC Bản Tiếng Anh
-mkdir -p .agents/skills
-cp -r enterprise-ui-ux-design-guidelines-en .agents/skills/
-```
-
-### Cài ở mức người dùng (áp dụng cho mọi dự án)
-
-- **Antigravity / Codex / Gemini CLI (đa nền tảng):** sao chép thư mục skill đã chọn vào `~/.agents/skills/` (hoặc `~/.gemini/config/skills/` với Antigravity).
-- **Claude Code:** sao chép thư mục skill đã chọn vào `~/.claude/skills/`.
-
 ## Ví dụ câu lệnh (Prompt)
 
 - **Thiết kế:** *"Thiết kế màn hình Danh sách & Duyệt Hóa đơn đầu vào cho ERP kế toán (25 dòng/trang, đa tiền tệ, duyệt hàng loạt, cảnh báo sai lệch)."*
 - **Đánh giá:** *"Đánh giá đặc tả màn hình Duyệt Phiếu Xuất Kho này về rủi ro sai giao dịch, thao tác hàng loạt và tương phản WCAG 2.2 AA."*
 - **Triển khai:** *"Triển khai bảng danh sách chứng từ có chọn hàng loạt theo trang, banner đối soát lỗi cục bộ và drawer chi tiết điều khiển được hoàn toàn bằng bàn phím."*
 
-## Tài liệu đối chiếu
+## Tài liệu đối chiếu & Giấy phép
 
 - Nielsen Norman Group — [Short-Term Memory and Web Usability](https://www.nngroup.com/articles/short-term-memory-and-web-usability/), [The 3-Click Rule](https://www.nngroup.com/articles/3-click-rule/), [Vertical Navigation](https://www.nngroup.com/articles/vertical-nav/)
 - W3C — [WCAG 2.2 Specification](https://www.w3.org/TR/WCAG22/), [Contrast (Minimum) 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [Target Size (Minimum) 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
 - Agent Skills — [Open Specification](https://agentskills.io/specification)
+
+Phát hành theo giấy phép [MIT License](LICENSE). Hoan nghênh mọi góp ý, Issue và tình huống UX doanh nghiệp thực tế!
