@@ -1,0 +1,7 @@
+# Local source documents (not tracked in git)
+docs/
+
+# OS & Office temp files
+.DS_Store
+Thumbs.db
+~$*
